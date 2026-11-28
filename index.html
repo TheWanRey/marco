@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>Prueba marco</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0f1a;color:#fff;
+    font-family:-apple-system,'Segoe UI',system-ui,sans-serif;overflow:hidden}
+  .wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+  .ok{font-size:120px;line-height:1}
+  .t{font-size:84px;font-weight:700;letter-spacing:1px}
+  .d{font-size:30px;color:#8b93a7}
+  .n{font-size:24px;color:#4ea8ff}
+  .foot{position:fixed;bottom:18px;font-size:18px;color:#4a5064}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ok">✅</div>
+    <div class="t" id="reloj">--:--:--</div>
+    <div class="d" id="fecha"></div>
+    <div class="n">Recargas automáticas: <span id="cont">0</span></div>
+  </div>
+  <div class="foot">Página de prueba del calendario · se recarga sola cada 20 s</div>
+<script>
+  // cuenta cuántas veces se ha recargado la página (prueba de que el refresco funciona y persiste)
+  var c = parseInt(localStorage.getItem('c') || '0', 10) + 1;
+  localStorage.setItem('c', c);
+  document.getElementById('cont').textContent = c;
+  var meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var dias = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  function tic(){
+    var n = new Date();
+    document.getElementById('reloj').textContent = n.toTimeString().slice(0,8);
+    document.getElementById('fecha').textContent =
+      dias[n.getDay()]+', '+n.getDate()+' de '+meses[n.getMonth()];
+  }
+  tic(); setInterval(tic, 1000);
+  // recarga la página cada 20 s (para la prueba; en la versión final será cada hora)
+  setTimeout(function(){ location.reload(); }, 20000);
+</script>
+</body>
+</html>
